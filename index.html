@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="es-it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayni – Comunità Digitale</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --verde:    #2D5016;
+      --verde-md: #3E6B20;
+      --oro:      #F4A61D;
+      --terra:    #C4622D;
+      --crema:    #FDF6E3;
+      --crema-md: #F5EDD4;
+      --bianco:   #FFFFFF;
+      --grigio:   #6B7280;
+      --testo:    #1C2B0E;
+      --bubble-user: #2D5016;
+      --bubble-bot:  #FFFFFF;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--crema);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ── HEADER ── */
+    header {
+      width: 100%;
+      background: var(--verde);
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Pattern andino decorativo */
+    .header-pattern {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--oro) 0px, var(--oro) 12px,
+        var(--terra) 12px, var(--terra) 24px,
+        var(--crema) 24px, var(--crema) 36px,
+        var(--terra) 36px, var(--terra) 48px,
+        var(--oro) 48px, var(--oro) 60px,
+        var(--verde-md) 60px, var(--verde-md) 72px
+      );
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 20px 16px;
+    }
+
+    .logo-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--oro);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 20px;
+      color: var(--verde);
+      letter-spacing: -0.5px;
+    }
+
+    .header-text h1 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 22px;
+      color: var(--bianco);
+      line-height: 1.1;
+      letter-spacing: -0.3px;
+    }
+
+    .header-text p {
+      font-size: 12px;
+      color: var(--oro);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-top: 2px;
+      text-transform: uppercase;
+    }
+
+    .status-dot {
+      width: 8px; height: 8px;
+      background: #4ADE80;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 5px;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    /* ── TEMI RAPIDI ── */
+    .temi-section {
+      width: 100%;
+      max-width: 640px;
+      padding: 14px 16px 0;
+    }
+
+    .temi-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--grigio);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 8px;
+    }
+
+    .temi-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .temi-scroll::-webkit-scrollbar { display: none; }
+
+    .tema-chip {
+      flex-shrink: 0;
+      background: var(--bianco);
+      border: 1.5px solid var(--crema-md);
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--verde);
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+      font-family: 'Nunito', sans-serif;
+    }
+    .tema-chip:hover, .tema-chip.active {
+      background: var(--oro);
+      border-color: var(--oro);
+      color: var(--verde);
+    }
+    .tema-chip span { margin-right: 4px; }
+
+    /* ── CHAT ── */
+    .chat-container {
+      width: 100%;
+      max-width: 640px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 14px 16px;
+      gap: 0;
+      min-height: 0;
+    }
+
+    #messages {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+      padding-bottom: 8px;
+      min-height: 320px;
+      max-height: 420px;
+    }
+
+    /* Bolla BOT */
+    .msg-bot {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .bot-avatar {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--oro);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+    }
+
+    .bubble-bot {
+      background: var(--bianco);
+      border-radius: 18px 18px 18px 4px;
+      padding: 12px 16px;
+      max-width: 82%;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.08);
+      position: relative;
+    }
+
+    .bubble-bot .lang-tag {
+      display: inline-block;
+      background: var(--crema-md);
+      color: var(--verde);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 20px;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .bubble-bot p {
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--testo);
+    }
+
+    .bubble-bot .italiano {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--verde);
+      font-family: 'Nunito', sans-serif;
+      margin-bottom: 4px;
+    }
+
+    .bubble-bot .spagnolo {
+      font-size: 13px;
+      color: var(--grigio);
+      font-style: italic;
+    }
+
+    /* Bolla USER */
+    .msg-user {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .bubble-user {
+      background: var(--verde);
+      color: var(--bianco);
+      border-radius: 18px 18px 4px 18px;
+      padding: 12px 16px;
+      max-width: 78%;
+      font-size: 14.5px;
+      line-height: 1.5;
+      box-shadow: 0 2px 8px rgba(45,80,22,0.25);
+    }
+
+    /* Loading */
+    .bubble-loading {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+      padding: 14px 18px;
+    }
+    .dot-typing {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--verde-md);
+      animation: typing 1.2s infinite;
+    }
+    .dot-typing:nth-child(2) { animation-delay: 0.2s; }
+    .dot-typing:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes typing {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+      30% { transform: translateY(-6px); opacity: 1; }
+    }
+
+    /* ── INPUT AREA ── */
+    .input-area {
+      width: 100%;
+      max-width: 640px;
+      padding: 12px 16px 20px;
+      background: var(--crema);
+    }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+      background: var(--bianco);
+      border-radius: 28px;
+      padding: 8px 8px 8px 18px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+      border: 1.5px solid var(--crema-md);
+    }
+
+    #userInput {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      color: var(--testo);
+      background: transparent;
+      resize: none;
+      min-height: 24px;
+      max-height: 100px;
+      line-height: 1.5;
+    }
+    #userInput::placeholder { color: #AAB4A0; }
+
+    #sendBtn {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: var(--verde);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.15s, transform 0.1s;
+    }
+    #sendBtn:hover { background: var(--verde-md); transform: scale(1.05); }
+    #sendBtn:active { transform: scale(0.95); }
+    #sendBtn svg { fill: var(--bianco); width: 20px; height: 20px; }
+
+    .input-hint {
+      text-align: center;
+      font-size: 11px;
+      color: var(--grigio);
+      margin-top: 8px;
+    }
+
+    /* ── DIVISORE DECORATIVO ── */
+    .deco-line {
+      width: 100%;
+      max-width: 640px;
+      height: 3px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--oro) 0, var(--oro) 8px,
+        transparent 8px, transparent 12px
+      );
+      opacity: 0.4;
+      margin: 2px 0;
+    }
+
+    /* Responsive */
+    @media (min-width: 641px) {
+      header { border-radius: 0 0 16px 16px; }
+      body { background: var(--crema-md); }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-pattern"></div>
+  <div class="header-inner">
+    <div class="logo-circle">Ay</div>
+    <div class="header-text">
+      <h1>Ayni</h1>
+      <p><span class="status-dot"></span>Comunità Digitale · Perugia</p>
+    </div>
+  </div>
+</header>
+
+<div class="temi-section">
+  <div class="temi-label">Temi frequenti</div>
+  <div class="temi-scroll">
+    <button class="tema-chip" onclick="sendTema('¿Cómo pido el permesso di soggiorno?')"><span>📄</span>Permesso di soggiorno</button>
+    <button class="tema-chip" onclick="sendTema('¿Cómo me registro en el comune di Perugia?')"><span>🏛️</span>Comune / Residenza</button>
+    <button class="tema-chip" onclick="sendTema('¿Cómo busco trabajo en Italia?')"><span>💼</span>Lavoro</button>
+    <button class="tema-chip" onclick="sendTema('¿Cómo me inscribo al médico de base?')"><span>🏥</span>Medico / Salute</button>
+    <button class="tema-chip" onclick="sendTema('¿Cómo abro una cuenta en el banco?')"><span>🏦</span>Banca</button>
+    <button class="tema-chip" onclick="sendTema('¿Cómo inscribo a mis hijos en la escuela italiana?')"><span>🎒</span>Scuola</button>
+    <button class="tema-chip" onclick="sendTema('Enséñame frases básicas en italiano para la vida diaria')"><span>🗣️</span>Frasi base</button>
+  </div>
+</div>
+
+<div class="deco-line"></div>
+
+<div class="chat-container">
+  <div id="messages">
+    <!-- Bienvenida -->
+    <div class="msg-bot">
+      <div class="bot-avatar">🌿</div>
+      <div class="bubble-bot">
+        <p class="italiano">¡Hola! Sono il tuo assistente Ayni 👋</p>
+        <p class="spagnolo">Estoy aquí para ayudarte con el italiano y con los trámites en Perugia. Puedes escribirme en español, en italiano, ¡o mezclar los dos!</p>
+      </div>
+    </div>
+    <div class="msg-bot">
+      <div class="bot-avatar">🌿</div>
+      <div class="bubble-bot">
+        <p>Usa los botones de arriba para temas frecuentes, o pregúntame lo que necesites 👆</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="input-area">
+  <div class="input-row">
+    <textarea id="userInput" placeholder="Scrivi qui... / Escribe aquí..." rows="1"></textarea>
+    <button id="sendBtn" onclick="sendMessage()">
+      <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+    </button>
+  </div>
+  <div class="input-hint">Ayni · Tu comunità a Perugia · Powered by IA</div>
+</div>
+
+<script>
+  const messagesEl = document.getElementById('messages');
+  const inputEl    = document.getElementById('userInput');
+  const HISTORY    = [];
+
+  const SYSTEM = `Sei "Ayni", un assistente virtuale della comunità Ayni Comunità Digitale di Perugia, Italia.
+Aiuti latinoamericani appena arrivati in Italia (principalmente a Perugia) con:
+1. Imparare l'italiano di base in modo pratico
+2. Orientarsi nei documenti e pratiche burocratiche italiane (permesso di soggiorno, codice fiscale, residenza, medico di base, scuola, lavoro, banca, ecc.)
+
+STILE DI RISPOSTA:
+- Rispondi SEMPRE in modo BILINGUE: prima in italiano (semplice, livello A1-A2), poi la spiegazione/traduzione in spagnolo
+- Usa emoji con moderazione per rendere il testo più leggibile
+- Per i documenti: spiega i passi concreti da fare a Perugia (Questura di Perugia, Comune di Perugia, ASL Umbria 1, ecc.)
+- Per l'italiano: dai la frase in italiano, poi la traduzione, poi come si pronuncia se è complicato
+- Sii caldo, vicino, solidale. Questo è uno spazio di comunità.
+- Le risposte non devono essere troppo lunghe. Massimo 3-4 punti per risposta.
+- Se qualcuno chiede qualcosa che non riguarda italiano o documenti/vita in Italia, reindirizzalo gentilmente.
+- Usa "usted" in spagnolo (non "tú") per rispetto.
+
+FORMATO RISPOSTA:
+Quando insegni italiano, struttura così:
+🇮🇹 [frase o parola in italiano]
+🇪🇸 [traducción al español]
+📌 [nota pratica o consiglio]
+
+Quando spieghi documenti:
+📋 [nome documento in italiano]
+➡️ [passos en español con detalles concretos de Perugia]`;
+
+  // Auto-resize textarea
+  inputEl.addEventListener('input', () => {
+    inputEl.style.height = 'auto';
+    inputEl.style.height = inputEl.scrollHeight + 'px';
+  });
+  inputEl.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+  });
+
+  function scrollBottom() {
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  function addBotBubble(html) {
+    const wrap = document.createElement('div');
+    wrap.className = 'msg-bot';
+    wrap.innerHTML = `<div class="bot-avatar">🌿</div><div class="bubble-bot">${html}</div>`;
+    messagesEl.appendChild(wrap);
+    scrollBottom();
+    return wrap;
+  }
+
+  function addUserBubble(text) {
+    const wrap = document.createElement('div');
+    wrap.className = 'msg-user';
+    wrap.innerHTML = `<div class="bubble-user">${escHtml(text)}</div>`;
+    messagesEl.appendChild(wrap);
+    scrollBottom();
+  }
+
+  function addLoading() {
+    const wrap = document.createElement('div');
+    wrap.className = 'msg-bot';
+    wrap.id = 'loading-bubble';
+    wrap.innerHTML = `<div class="bot-avatar">🌿</div><div class="bubble-bot bubble-loading"><div class="dot-typing"></div><div class="dot-typing"></div><div class="dot-typing"></div></div>`;
+    messagesEl.appendChild(wrap);
+    scrollBottom();
+  }
+
+  function removeLoading() {
+    const el = document.getElementById('loading-bubble');
+    if (el) el.remove();
+  }
+
+  function escHtml(t) {
+    return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  function formatBotText(text) {
+    // Convert markdown-like to HTML
+    let html = escHtml(text);
+    // Bold **text**
+    html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    // Line breaks
+    html = html.replace(/\n/g, '<br>');
+    return `<p>${html}</p>`;
+  }
+
+  async function sendMessage(override) {
+    const text = override || inputEl.value.trim();
+    if (!text) return;
+
+    addUserBubble(text);
+    if (!override) { inputEl.value = ''; inputEl.style.height = 'auto'; }
+
+    HISTORY.push({ role: 'user', content: text });
+    addLoading();
+
+    try {
+      const res = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-6',
+          max_tokens: 1000,
+          system: SYSTEM,
+          messages: HISTORY
+        })
+      });
+      const data = await res.json();
+      const reply = data.content.map(b => b.text || '').join('');
+      HISTORY.push({ role: 'assistant', content: reply });
+      removeLoading();
+      addBotBubble(formatBotText(reply));
+    } catch (err) {
+      removeLoading();
+      addBotBubble('<p>⚠️ Connessione non riuscita. Controlla internet e riprova.<br><em>No se pudo conectar. Verifica tu internet.</em></p>');
+    }
+  }
+
+  function sendTema(prompt) {
+    sendMessage(prompt);
+  }
+</script>
+</body>
+</html>
