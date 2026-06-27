@@ -501,7 +501,39 @@ Quando spieghi documenti:
     return `<p>${html}</p>`;
   }
 
-  async function sendMessage(override) {
+    async function sendMessage(override) {
+    const text = override || inputEl.value.trim();
+    if (!text) return;
+
+    addUserBubble(text);
+    if (!override) { inputEl.value = ''; inputEl.style.height = 'auto'; }
+
+    HISTORY.push({ role: 'user', content: text });
+    addLoading();
+
+    try {
+      // Usamos un proxy/servicio libre para comunicarnos con la IA sin bloqueos de seguridad
+      const res = await fetch('https://chatex-api.vercel.app/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          system: SYSTEM,
+          messages: HISTORY.map(m => ({ role: m.role, content: m.content }))
+        })
+      });
+      
+      const data = await res.json();
+      const reply = data.reply || 'Non ho capito bene, puoi ripetere? / No entendí bien, ¿puede repetir?';
+      
+      HISTORY.push({ role: 'assistant', content: reply });
+      removeLoading();
+      addBotBubble(formatBotText(reply));
+    } catch (err) {
+      removeLoading();
+      addBotBubble('<p>⚠️ Errore di connessione. Riprova tra un momento.<br><em>Hubo un problema temporal con el asistente. Inténtalo de nuevo.</em></p>');
+    }
+  }
+
     const text = override || inputEl.value.trim();
     if (!text) return;
 
